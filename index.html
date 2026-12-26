@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Universe of Haikal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #070914;
+    --panel: rgba(18,23,43,.78);
+    --text: #e9eaf5;
+    --muted: #9299b5;
+    --accent: #a8b7ff;
+    --line: rgba(180,190,255,.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:
+        radial-gradient(ellipse at 20% 20%,rgba(75,83,160,.18),transparent 45%),
+        radial-gradient(ellipse at 80% 65%,rgba(93,55,135,.15),transparent 40%),
+        radial-gradient(ellipse at 50% 100%,rgba(37,70,120,.16),transparent 45%);
+}
+
+#stars {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.star {
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:.45;
+    animation:twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity:.15; transform:scale(.8); }
+    50% { opacity:.9; transform:scale(1.5); }
+}
+
+nav {
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:22px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(7,9,20,.75);
+    backdrop-filter:blur(15px);
+    z-index:10;
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.logo {
+    letter-spacing:3px;
+    font-size:12px;
+    color:var(--accent);
+}
+
+nav a {
+    color:var(--muted);
+    text-decoration:none;
+    margin-left:20px;
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+nav a:hover { color:white; }
+
+section {
+    padding:110px 10%;
+    position:relative;
+}
+
+.hero {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.eyebrow {
+    color:var(--accent);
+    letter-spacing:5px;
+    font-size:10px;
+    margin-bottom:25px;
+}
+
+h1,h2,h3 {
+    font-family:'Playfair Display',serif;
+    font-weight:400;
+}
+
+h1 {
+    font-size:clamp(48px,8vw,100px);
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+h1 span,.accent {
+    color:var(--accent);
+    font-style:italic;
+}
+
+.hero p {
+    color:var(--muted);
+    max-width:550px;
+    line-height:1.9;
+    font-size:14px;
+}
+
+.scroll {
+    position:absolute;
+    bottom:35px;
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+.section-title {
+    font-size:clamp(35px,5vw,55px);
+    margin-bottom:15px;
+}
+
+.section-subtitle {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+    max-width:600px;
+    margin-bottom:45px;
+}
+
+.panel {
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:35px;
+    backdrop-filter:blur(12px);
+}
+
+.intro {
+    max-width:760px;
+    margin:auto;
+    text-align:center;
+}
+
+.intro p {
+    color:var(--muted);
+    line-height:2;
+    font-size:14px;
+}
+
+.planet-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.planet-card {
+    text-align:center;
+    cursor:pointer;
+    padding:30px 20px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:rgba(18,23,43,.6);
+    transition:.35s;
+}
+
+.planet-card:hover {
+    transform:translateY(-8px);
+    border-color:var(--accent);
+    background:rgba(36,43,75,.65);
+}
+
+.planet {
+    width:75px;
+    height:75px;
+    margin:0 auto 25px;
+    border-radius:50%;
+    box-shadow:inset -12px -10px 20px rgba(0,0,0,.4),0 0 30px rgba(130,145,255,.15);
+}
+
+.p1 { background:radial-gradient(circle at 30% 25%,#d7d5ff,#7376ba 55%,#25284d); }
+.p2 { background:radial-gradient(circle at 30% 25%,#e0c4a6,#8c6688 55%,#30213d); }
+.p3 { background:radial-gradient(circle at 30% 25%,#c3e5ee,#537b9c 55%,#172b48); }
+
+.planet-card h3 {
+    font-size:23px;
+    margin-bottom:10px;
+}
+
+.planet-card p {
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    z-index:30;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.modal-content {
+    max-width:500px;
+    width:100%;
+    padding:40px;
+    background:#11162b;
+    border:1px solid var(--line);
+    border-radius:18px;
+    text-align:center;
+}
+
+.modal-content h2 {
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.modal-content p {
+    color:var(--muted);
+    line-height:1.9;
+    font-size:14px;
+}
+
+.close,.main-btn {
+    background:transparent;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    padding:13px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.close { margin-top:25px; }
+.main-btn { margin-top:25px; }
+
+.main-btn:hover,.close:hover {
+    background:var(--accent);
+    color:#070914;
+}
+
+.incident-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.incident {
+    border-left:1px solid var(--accent);
+    padding:15px 20px;
+}
+
+.incident small,.message-card small {
+    color:var(--accent);
+    letter-spacing:2px;
+    font-size:10px;
+}
+
+.incident h3 {
+    margin:15px 0;
+    font-size:23px;
+}
+
+.incident p,.message-card p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+
+.message-list {
+    display:grid;
+    gap:18px;
+}
+
+.message-card {
+    background:rgba(18,23,43,.65);
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:28px;
+    transition:.3s;
+}
+
+.message-card:hover {
+    border-color:rgba(168,183,255,.5);
+    transform:translateX(5px);
+}
+
+.message-card h3 {
+    font-size:25px;
+    margin:12px 0;
+}
+
+.special-card {
+    border-color:rgba(168,183,255,.4);
+    background:linear-gradient(135deg,rgba(31,35,65,.85),rgba(12,15,31,.9));
+    padding:45px;
+}
+
+.special-card h2 {
+    font-size:clamp(32px,5vw,50px);
+    margin:20px 0;
+}
+
+.big-words {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(38px,7vw,75px);
+    color:var(--accent);
+    font-style:italic;
+    margin:20px 0;
+}
+
+.special-card p {
+    font-size:14px;
+    line-height:2;
+    color:var(--muted);
+}
+
+.game-box,.apology-box,.conversation-box,.secret {
+    max-width:750px;
+    margin:auto;
+    text-align:center;
+}
+
+.score {
+    color:var(--accent);
+    margin-top:20px;
+}
+
+#gameArea {
+    position:relative;
+    height:300px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    margin-top:25px;
+    overflow:hidden;
+    background:rgba(4,7,18,.7);
+}
+
+.catch-star {
+    position:absolute;
+    font-size:22px;
+    cursor:pointer;
+    user-select:none;
+    animation:starPulse 1s infinite alternate;
+}
+
+@keyframes starPulse {
+    from { transform:scale(.8); opacity:.6; }
+    to { transform:scale(1.2); opacity:1; }
+}
+
+.apology-box p,.conversation-box p,.secret p {
+    color:var(--muted);
+    line-height:2;
+    font-size:14px;
+}
+
+.apology-output {
+    min-height:75px;
+    margin-top:25px;
+    color:var(--accent);
+    font-family:'Playfair Display',serif;
+    font-size:23px;
+    line-height:1.6;
+}
+
+.conversation-response,.secret-text {
+    display:none;
+    margin-top:30px;
+    padding:30px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:rgba(18,23,43,.7);
+    text-align:left;
+}
+
+.conversation-response p,.secret-text p {
+    color:var(--text);
+}
+
+.final {
+    text-align:center;
+    min-height:80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.final h2 {
+    font-size:clamp(40px,6vw,70px);
+    margin-bottom:25px;
+}
+
+.final p {
+    color:var(--muted);
+    line-height:2;
+    max-width:550px;
+}
+
+.final-actions {
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+footer {
+    text-align:center;
+    padding:35px;
+    border-top:1px solid var(--line);
+    color:#646b86;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+@media(max-width:750px) {
+    nav { padding:18px 5%; }
+    nav a { margin-left:8px; font-size:9px; }
+    section { padding:90px 7%; }
+    .planet-grid,.incident-grid { grid-template-columns:1fr; }
+    .panel { padding:25px; }
+    .message-card { padding:22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<nav>
+    <div class="logo">H / M — TRANSMISSION</div>
+    <div>
+        <a href="#home">HOME</a>
+        <a href="#universe">UNIVERSE</a>
+        <a href="#unsaid">UNSAID</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="eyebrow">A MESSAGE FROM ANOTHER CORNER OF THE UNIVERSE</div>
+    <h1>The Universe<br>of <span>Haikal.</span></h1>
+    <p>
+        Some things are too small to become a big deal to one person,
+        but somehow become memories to another.
+        This is one of those things.
+    </p>
+    <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section>
+    <div class="intro panel">
+        <div class="eyebrow">A LITTLE CONTEXT</div>
+        <h2 class="section-title">Before you explore.</h2>
+        <p>
+            This isn't a website made to start an argument.
+            It's not a place to blame you for everything, either.
+            I just wanted to put some thoughts into words,
+            because sometimes it's easier to understand something
+            when you finally take the time to read it.
+            <br><br>
+            Maybe these moments weren't that important to you.
+            But they mattered to me.
+        </p>
+    </div>
+</section>
+
+<section id="universe">
+    <div class="eyebrow">THE THREE ORBITS</div>
+    <h2 class="section-title">Three little moments.</h2>
+    <p class="section-subtitle">
+        Click each planet. Each one holds a memory I wish you had understood.
+    </p>
+
+    <div class="planet-grid">
+        <div class="planet-card" onclick="openPlanet(1)">
+            <div class="planet p1"></div>
+            <h3>First Orbit</h3>
+            <p>THE FIRST TIME</p>
+        </div>
+
+        <div class="planet-card" onclick="openPlanet(2)">
+            <div class="planet p2"></div>
+            <h3>Second Orbit</h3>
+            <p>THE SECOND TIME</p>
+        </div>
+
+        <div class="planet-card" onclick="openPlanet(3)">
+            <div class="planet p3"></div>
+            <h3>Third Orbit</h3>
+            <p>THE THIRD TIME</p>
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="planetModal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <div class="eyebrow" id="planetNumber">MEMORY 01</div>
+        <h2 id="planetTitle"></h2>
+        <p id="planetText"></p>
+        <button class="close" onclick="closePlanet()">CLOSE</button>
+    </div>
+</div>
+
+<section>
+    <div class="eyebrow">A PATTERN IS STILL A PATTERN</div>
+    <h2 class="section-title">It wasn't just once.</h2>
+    <p class="section-subtitle">
+        Maybe each moment seemed ordinary on its own.
+        But when the same thing happens repeatedly, it starts to mean something.
+    </p>
+
+    <div class="incident-grid">
+        <div class="incident">
+            <small>01 / FIRST TIME</small>
+            <h3>A moment.</h3>
+            <p>
+                I noticed that you chose to leave me behind
+                to play. I didn't make a huge deal out of it.
+            </p>
+        </div>
+
+        <div class="incident">
+            <small>02 / SECOND TIME</small>
+            <h3>A repetition.</h3>
+            <p>
+                It happened again. I started wondering whether
+                you even noticed how your actions made me feel.
+            </p>
+        </div>
+
+        <div class="incident">
+            <small>03 / THIRD TIME</small>
+            <h3>A realization.</h3>
+            <p>
+                When something happens again and again,
+                it's difficult to keep pretending that it doesn't matter.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="unsaid">
+    <div class="eyebrow">THE THINGS LEFT UNSAID</div>
+    <h2 class="section-title">I need you to understand.</h2>
+    <p class="section-subtitle">
+        Not everything here is about being upset.
+        Some of it is about respect, communication, and knowing when to grow.
+    </p>
+
+    <div class="message-list">
+
+        <div class="message-card">
+            <small>01 / INITIATIVE</small>
+            <h3>I shouldn't always have to be the one.</h3>
+            <p>
+                I don't want to always be the person who has to start
+                conversations, bring things up, or make an effort.
+                Sometimes, I want you to reach out because you genuinely
+                want to, not because I reminded you to.
+                <br><br>
+                Communication shouldn't feel like a responsibility
+                carried by only one person.
+            </p>
+        </div>
+
+        <div class="message-card">
+            <small>02 / GROWTH</small>
+            <h3>Being sorry isn't the same as changing.</h3>
+            <p>
+                An apology can be meaningful, but it doesn't erase
+                a repeated pattern. What matters more is what you do
+                after you realize that something you did hurt someone.
+                <br><br>
+                I hope you learn to think before acting,
+                to consider other people's feelings,
+                and to become someone who doesn't keep repeating
+                the same mistakes.
+                <br><br>
+                Growth is not about saying the right things.
+                It's about showing something different.
+            </p>
+        </div>
+
+        <div class="message-card">
+            <small>03 / HONESTY</small>
+            <h3>I don't see you that way anymore.</h3>
+            <p>
+                I want to be honest about this.
+                I don't have romantic feelings for you anymore.
+                I'm not waiting for something more than friendship,
+                and I'm okay with us just being friends.
+                <br><br>
+                But being friends doesn't mean we should treat
+                each other carelessly. I still believe friendship
+                deserves respect, consideration, and effort.
+            </p>
+        </div>
+
+        <div class="message-card">
+            <small>04 / COMMUNICATION</small>
+            <h3>Silence doesn't solve everything.</h3>
+            <p>
+                You don't have to be available all the time.
+                Nobody is asking you to report every single thing you do.
+                <br><br>
+                But basic communication is not that difficult.
+                A simple explanation. A little honesty. A little initiative.
+                <br><br>
+                Sometimes, the problem isn't that someone is busy.
+                It's that they make other people feel foolish for expecting
+                the bare minimum of consideration.
+                <br><br>
+                You can't expect people to understand you
+                when you barely make an effort to communicate with them.
+            </p>
+        </div>
+
+        <div class="message-card">
+            <small>05 / EMPATHY</small>
+            <h3>Try putting yourself in someone else's place.</h3>
+            <p>
+                Imagine making time for someone, only to be left behind
+                when something more entertaining comes along.
+                Maybe it seems like a small thing from your perspective.
+                But from the other person's perspective,
+                it can feel like being forgotten.
+                <br><br>
+                You don't have to agree with every feeling someone has.
+                You just need to understand that your actions can affect
+                people in ways you don't immediately notice.
+            </p>
+        </div>
+
+        <div class="message-card">
+            <small>06 / EXPECTATIONS</small>
+            <h3>Three times should be enough to make you think.</h3>
+            <p>
+                The first time, I let it pass.
+                The second time, I started questioning it.
+                The third time, I stopped expecting something different.
+                <br><br>
+                Do you understand what that means?
+                It means I slowly got used to expecting less from you.
+                Not because that's what I wanted,
+                but because expecting more kept leaving me disappointed.
+                <br><br>
+                And I don't think you realize how much that changes
+                the way someone sees you.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="panel special-card">
+        <div class="eyebrow">A MOMENT OF HONESTY</div>
+        <h2>And honestly?</h2>
+
+        <div class="big-words">LU BANGSAT BANGET KAL</div>
+
+        <p>
+            Not because you played a game AND NINJA GUA.
+            Not because you had fun without me, IDC.
+            <br><br>
+            But because you somehow managed to make someone feel
+            unimportant, and probably didn't even realize
+            how your actions came across.
+            <br><br>
+            Lu mungkin nganggep semuanya biasa aja.
+            Lu mungkin udah lupa kejadian-kejadiannya.
+            But I remember BANGSSSSS.
+            CUZ LU ORG PERTAMA YG BIKIN GUA NGERASA GINI.
+            <br><br>
+            And honestly, it's frustrating when someone has to explain
+            something as simple as BASIC consideration.
+            <br><br>
+            I wasn't asking for the world.
+            I wasn't asking you to choose me over everything EW.
+            I just expected you to act like my presence mattered, too STUPID.
+            <br><br>
+            So yeah, lu bangsat for making something this simple
+            feel this complicated, SEKALI LAGI, LU BANGSAT.
+            <br><br>
+            But I still hope you learn from this.
+            Not just for me, but for the people who will be part
+            of your life after this, AND I HOPE NO ONE FEEL SAME.
+        </p>
+    </div>
+</section>
+
+<section id="game">
+    <div class="game-box panel">
+        <div class="eyebrow">A SMALL DISTRACTION</div>
+        <h2 class="section-title">Catch the stars.</h2>
+        <p class="section-subtitle" style="margin:15px auto">
+            Catch as many stars as you can in 1 second, jk.
+        </p>
+
+        <div class="score">
+            SCORE: <span id="score">0</span>
+            &nbsp; | &nbsp;
+            TIME: <span id="time">1</span>s
+        </div>
+
+        <button class="main-btn" onclick="startGame()">START GAME</button>
+        <div id="gameArea"></div>
+        <p id="gameMessage" style="color:var(--muted);margin-top:15px;font-size:12px"></p>
+    </div>
+</section>
+
+<section>
+    <div class="apology-box panel">
+        <div class="eyebrow">A THOUGHT TO CONSIDER</div>
+        <h2 class="section-title">What makes an apology meaningful?</h2>
+        <p>
+            It's not about finding the perfect sentence.
+            It's about understanding what happened,
+            acknowledging how it affected someone,
+            and making a genuine effort not to repeat it.
+        </p>
+
+        <button class="main-btn" onclick="generateApology()">SHOW ME A THOUGHT</button>
+        <div class="apology-output" id="apologyOutput"></div>
+    </div>
+</section>
+
+<section id="conversation">
+    <div class="conversation-box">
+        <div class="eyebrow">THE NEXT TRANSMISSION</div>
+        <h2 class="section-title">If you want to talk.</h2>
+        <p>
+            I'm not asking for a dramatic explanation.
+            I'm not asking you to feel guilty forever.
+            I just hope you can understand why these things mattered.
+            dump cuz i made this cuz i still want be ur friend.
+        </p>
+
+        <button class="main-btn" onclick="openConversation()">READ THE LAST MESSAGE</button>
+
+        <div class="conversation-response" id="conversationResponse">
+            <p>
+                I don't need a perfect explanation.
+                I don't need you to agree with every single thing I said.
+                <br><br>
+                I just want to know that you understand where I'm coming from.
+                If you feel like talking about it, you can message me.
+                I'd rather have an honest conversation than leave
+                everything misunderstood.
+                <br><br>
+                No pressure. Just honesty.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="secret">
+    <div class="secret">
+        <div class="eyebrow">A FINAL THOUGHT</div>
+        <h2 class="section-title">Some things stay with us.</h2>
+        <button class="main-btn" onclick="revealSecret()">UNLOCK MESSAGE</button>
+
+        <div class="secret-text" id="secretText">
+            <p>
+                I hope you don't read this just to finish the website.
+                I hope you actually think about it bangke.
+                <br><br>
+                Being a good friend isn't about never making mistakes.
+                It's about being willing to recognize them,
+                communicate better, and treat people with consideration.
+                <br><br>
+                I wish you well, genuinely.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="final">
+    <div class="eyebrow">END OF TRANSMISSION</div>
+    <h2>Different orbits.<br><span class="accent">Same universe.</span></h2>
+    <p>
+        We don't have to be anything more than friends.
+        But I hope we can be the kind of friends who know how to communicate,
+        respect each other, and make things better instead of repeating
+        what went wrong.
+        <br><br>
+        Take care, Haikal.
+    </p>
+
+    <div class="final-actions">
+        <button class="main-btn" onclick="copyMessage()">COPY A MESSAGE TO SEND</button>
+        <button class="main-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            BACK TO THE BEGINNING
+        </button>
+    </div>
+</section>
+
+<footer>MADE OF THOUGHTS, NOT EXPECTATIONS — H / M</footer>
+
+<script>
+/* BACKGROUND STARS */
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 150; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    star.style.animationDuration = (2 + Math.random() * 4) + "s";
+    stars.appendChild(star);
+}
+
+/* PLANET MEMORIES */
+const memories = {
+    1: {
+        title: "The First Time",
+        text: "The first time you left me behind to play. Maybe you didn't think much of it, but I noticed. I didn't expect you to choose me over everything else. I just hoped you would consider me, too."
+    },
+    2: {
+        title: "The Second Time",
+        text: "Then it happened again. I started to wonder if you understood how it felt. I didn't want to make a big deal out of everything, but I also didn't want to keep pretending it was okay."
+    },
+    3: {
+        title: "The Third Time",
+        text: "And then, the third time. That's when it stopped feeling like an isolated moment and started feeling like a pattern. I hope you understand that repeatedly making someone feel left behind can change how they see a friendship."
+    }
+};
+
+function openPlanet(number) {
+    document.getElementById("planetNumber").textContent = "MEMORY 0" + number;
+    document.getElementById("planetTitle").textContent = memories[number].title;
+    document.getElementById("planetText").textContent = memories[number].text;
+    document.getElementById("planetModal").style.display = "flex";
+}
+
+function closePlanet() {
+    document.getElementById("planetModal").style.display = "none";
+}
+
+function closeOutside(event) {
+    if (event.target.id === "planetModal") closePlanet();
+}
+
+/* CATCH THE STARS GAME */
+let score = 0;
+let timeLeft = 20;
+let gameInterval;
+let starInterval;
+let playing = false;
+
+function startGame() {
+    if (playing) return;
+
+    playing = true;
+    score = 0;
+    timeLeft = 20;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("time").textContent = timeLeft;
+    document.getElementById("gameMessage").textContent = "Catch the stars!";
+
+    const area = document.getElementById("gameArea");
+    area.innerHTML = "";
+
+    starInterval = setInterval(createGameStar, 650);
+
+    gameInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("time").textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(gameInterval);
+            clearInterval(starInterval);
+            playing = false;
+            area.innerHTML = "";
+
+            document.getElementById("gameMessage").textContent =
+                "Time's up! You caught " + score + " stars. Nice try.";
+        }
+    }, 1000);
+}
+
+function createGameStar() {
+    const area = document.getElementById("gameArea");
+    const star = document.createElement("span");
+
+    star.className = "catch-star";
+    star.textContent = "✦";
+    star.style.left = Math.random() * 90 + "%";
+    star.style.top = Math.random() * 85 + "%";
+
+    star.onclick = function() {
+        if (!playing) return;
+
+        score++;
+        document.getElementById("score").textContent = score;
+        star.remove();
+    };
+
+    area.appendChild(star);
+
+    setTimeout(() => {
+        if (star.parentNode) star.remove();
+    }, 1800);
+}
+
+/* THOUGHT GENERATOR */
+const thoughts = [
+    "A genuine apology is followed by a genuine effort.",
+    "Being busy is understandable. Leaving people confused doesn't have to be.",
+    "You can't change the past, but you can choose not to repeat it.",
+    "Small actions can make a bigger difference than you think.",
+    "The way you treat people matters, even when you don't notice it."
+];
+
+function generateApology() {
+    const random = thoughts[Math.floor(Math.random() * thoughts.length)];
+    document.getElementById("apologyOutput").textContent = random;
+}
+
+/* LAST MESSAGE */
+function openConversation() {
+    const response = document.getElementById("conversationResponse");
+    response.style.display = "block";
+    response.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* SECRET MESSAGE */
+function revealSecret() {
+    const secret = document.getElementById("secretText");
+    secret.style.display = "block";
+    secret.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* COPY MESSAGE */
+function copyMessage() {
+    const message =
+        "Hey, I made this because there were some things I wanted you to understand. I'm not trying to start an argument. I just hope we can communicate better and treat each other with more consideration. I'm okay with being friends, and I genuinely hope things can be better between us.";
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(message)
+            .then(() => alert("Message copied!"))
+            .catch(() => prompt("Copy this message:", message));
+    } else {
+        prompt("Copy this message:", message);
+    }
+}
+</script>
+
+</body>
+</html>
+```
